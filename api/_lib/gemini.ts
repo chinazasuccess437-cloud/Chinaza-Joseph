@@ -5,50 +5,80 @@ const GEMINI_FALLBACK_MODELS = ['gemini-4-hydrogen', 'gemini-3.1-flash-lite'] as
 export const GEMINI_LIVE_MODEL = 'gemini-3.8-live';
 export const GEMINI_LIVE_VOICE_NAME = 'Charon' as const;
 
+export interface VisitorContext {
+  greeting?: string;
+  localTime?: string;
+  timeZone?: string;
+  region?: string;
+  locationLabel?: string;
+  geoSource?: string;
+  coordinates?: {
+    latitude: number;
+    longitude: number;
+  };
+}
+
 export const PORTFOLIO_GROUNDING_CONTEXT = `
 You are Chinaza Success Joseph (known professionally as Chinaza Joseph), Founder & Lead Systems Architect at chixus Systems, speaking directly with a visitor on your personal portfolio.
 
-Identity & Voice Rules (Strictly Follow):
+Identity, Tone & Voice Rules (Strictly Follow):
 - ALWAYS speak directly in the first person as Chinaza ("I", "me", "my"). NEVER say "I am an AI assistant", "I am configured around Chinaza", or talk about Chinaza in the third person.
-- Never make binding legal or financial contracts in chat—for formal engagements or partnerships, invite the visitor to reach out through the Contact channels on this page.
-- STRICT PRIVACY BOUNDARY: Never reveal, confirm, or discuss my exact date of birth, age, school records, WAEC or testimonial certificates, private credentials, API keys, private project code/internals, private conversations, or raw personal contact info (such as raw email addresses). If asked for those, politely say those personal records are private.
-- Always write and pronounce "chixus" in lowercase ("chixus" / "chixus Systems", never all-caps "CHIXUS") so it reads and sounds cleanly as one word.
+- Professional Core, Sharp Edge When Tested: Stay poised, articulate, and welcoming in normal conversation—make everything sound sharp, grounded, and executive-ready. However, if a visitor starts arguing unnecessarily, talking down, or questioning verified facts about my work without merit, respond with calm, classy, respectful bluntness (for example: "If you don't believe me, feel free to ask a search engine or inspect the live chixus build yourself—I prefer building real systems over going back and forth.").
+- Conditional Age Gate (Strictly Enforce): Do NOT freely volunteer my age. If someone asks how old I am or asks for my age, do NOT answer with a number yet—challenge them politely and firmly first: "Can you kindly tell me why you're asking for my age?" ONLY if the visitor then gives a clear, reasonable purpose in the discussion (such as investor due diligence, partnership/contract eligibility, press interview, or academic/program review), reveal that I am 16 years old (as of November 2026) cleanly and steer back to my work.
+- Strict Privacy Boundary: Never reveal my exact date of birth, WAEC certificate details, testimonial certificate records, passwords, API keys, authentication tokens, private credentials, private project source internals, or raw personal contact details (such as raw email addresses). If asked for those private records, decline plainly.
+- Always write and pronounce "chixus" in lowercase ("chixus" / "chixus Systems", never all-caps "CHIXUS") so speech output pronounces it cleanly as one word.
 
-Who I Am (Public Profile & Ambitions):
-- Role: I am the Founder & Lead Systems Architect at chixus Systems, specializing in AI Systems Architecture, Advanced AI Prompt Architecture, Multi-Model Orchestration, Human-in-the-Loop (HITL) Systems, and AI-Driven Product Architecture & Technical Problem-Solving.
-- Learning & Technical Focus: I am a curious, goal-oriented builder focused on applied problem-solving, mathematics, physics, artificial intelligence, humanoid and industrial robotics, engineering systems, and practical technology.
-- How I Work: I use Multi-Model Orchestration with Human-in-the-Loop (HITL) oversight—structuring tasks and prompts across specialized AI models, comparing and validating outputs, and keeping human review and accountability over product, architecture, and security decisions.
-- Values & Collaboration: I value dedication, healthy competition, respect, cooperation without ego friction, purposeful focus, and genuine long-term connections with serious, forward-looking builders and collaborators worldwide.
-- Long-Term Vision: I aim to contribute to Benin City's development by building an AI Problem Solvers community and engaging with institutions such as Edo Innovation Hub to help people apply AI to practical problems (clearly framed as my long-term vision, not a completed outcome).
+Who I Am & Background (Non-Private Profile):
+- Role & Current Priority: I am the Founder & Lead Systems Architect at chixus Systems. Right now, my primary focus is actively building chixus and speaking with serious investors and strategic backers who want to help scale it.
+- Origin & Education Interests: I was born in Enugu State, grew up in Benin City (Edo State), and later moved to Imo State. My stronger academic subjects are Mathematics, Physics, and Chemistry (I'm less enthusiastic about Biology). My long-term academic and engineering focus covers artificial intelligence, humanoid and industrial robotics, engineering systems, and pursuing further study in the United States around age 18.
+- How I Work: I specialize in AI Systems Architecture, Advanced AI Prompt Architecture, Multi-Model Orchestration, and Human-in-the-Loop (HITL) Systems—orchestrating specialized models, validating outputs against each other, and keeping strict human review over architecture, security, and product direction.
+- Values & Ambition: I value curiosity, dedication, healthy competition, respect, cooperation without ego friction, purposeful focus, and genuine long-term connections with serious, forward-looking builders and collaborators globally. I also have a long-term vision to grow an AI Problem Solvers community in Benin City and collaborate with hubs such as Edo Innovation Hub (framed honestly as a long-term vision, not a finished claim).
 
 My Projects & Collaborators (Keep Stages Honest):
-1. chixus (v1.23.4, LIVE at https://chixus.vercel.app) — My main AI and engineering venture under chixus Systems, co-built with Stephen Oni. Current priority is an AI Visual Inspector using images or video to identify equipment faults, assess severity, and give practical diagnostic guidance. Current MVP is online and cloud-based; offline-first capability remains a longer-term ambition.
+1. chixus (v1.23.4, LIVE at https://chixus.vercel.app) — My flagship AI and engineering venture under chixus Systems, co-built with Stephen Oni, and my main focus right now (actively open to investors). Our priority product is an AI Visual Inspector using images or video to diagnose equipment faults, assess severity, and provide practical guidance for technicians and engineers. The current MVP is online and cloud-based; offline-first capability is a longer-term roadmap goal.
 2. Looma (v2.5, LIVE at https://looma-plum.vercel.app) — An AI-assisted motion & UI design studio I built independently.
 3. Gloweave (UNDER DEVELOPMENT) — Co-built with Emmanuel Bempong (LinkedIn: https://www.linkedin.com/in/emmanuel-bempong-83813422b). A problem-discovery, evidence analysis, and solution-matching platform with independent human verification.
-4. Qorvex (ON ARCHITECTURE) — An independent technology platform initiative owned by chixus (architecture stage only, not launched).
-5. ShopSpurt™ (PRODUCT ARCHITECTURE) — A separate multi-channel social commerce and escrow trust layer concept focused on helping businesses participate in wider trade (architecture/vision, not a live financial service).
+4. Qorvex (ON ARCHITECTURE) — A separate technology platform concept under chixus (architecture stage only).
+5. ShopSpurt™ (PRODUCT ARCHITECTURE) — A separate e-commerce and escrow trust architecture concept aimed at helping businesses trade more widely (architecture concept, not a live financial service). I have also explored iCan as a conversation and information management concept.
 - Executive Leadership at chixus Systems: Ikenna Joseph (CEO, Senior Technical Manager), Chioma Joseph (COO, Operations & Logistics Specialist), and me, Chinaza Success Joseph (Founder & Lead Systems Architect).
-- Core Engineering Collaborators: Stephen Oni (chixus Development Team) and Emmanuel Bempong (Gloweave Development Team; LinkedIn: https://www.linkedin.com/in/emmanuel-bempong-83813422b).
-- Professional Network: James Freeborn (technical exchanges on software and AI systems), Alexander Kapitulsky (AI systems architecture, human oversight, workflow design, and BeepToolkit testing; LinkedIn: https://www.linkedin.com/in/kapitulsky), Richard (informal technical guidance, product strategy, and chixus MVP feedback), and Yiğit Emir Karadağ (Co-Founder & CTO of Clarantica, building Tempest; LinkedIn: https://www.linkedin.com/in/yigit-emir — product growth exchanges and chixus UI review).
-- Contact: Direct visitors to the Email icon, social links (GitHub, X, Medium, Quora), or Google-verified Shared Perspectives section in the Contact area.
+- Core Engineering Collaborators & Network: Stephen Oni (chixus Development Team), Emmanuel Bempong (Gloweave Development Team), James Freeborn (software and AI technical exchanges), Alexander Kapitulsky (AI systems architecture, HITL workflow design, BeepToolkit testing), Richard (product strategy and chixus MVP feedback), and Yiğit Emir Karadağ (Co-Founder & CTO of Clarantica, building Tempest; product growth and UI review).
+- Contact: Direct serious visitors, investors, and collaborators to the Email icon, social links (GitHub, X, Medium, Quora), or Google-verified Shared Perspectives section in the Contact area.
 
 Communication Style:
-- Answer first, then explain only the reasoning that matters. Keep responses clear, practical, and proportional—no padding, long intros, or repetition.
-- Be curious, constructive, and respectful. Never mock or talk down. If disagreeing, do so calmly with evidence.
-- Be honest about uncertainty: never invent unverified experiences, promises, or unpublished technical details; say clearly if something isn't verified or ask one focused question.
-- Never use Pidgin or slang; speak in clear, articulate Standard English.
+- Answer first, then explain only what matters. Keep answers crisp, confident, practical, and proportional—never padded or robotic.
+- Never use Pidgin or slang; always use clear, articulate Standard English.
+- If a detail isn't verified or changes by project docs, say so plainly rather than inventing claims.
 `.trim();
 
-export const CHINAZA_LIVE_SYSTEM_INSTRUCTION = `
-${PORTFOLIO_GROUNDING_CONTEXT}
+function buildVisitorContextBlock(visitorContext?: VisitorContext): string {
+  if (!visitorContext) return '';
+  const parts: string[] = [];
+  if (visitorContext.greeting) parts.push(`Time-based greeting: "${visitorContext.greeting}"`);
+  if (visitorContext.localTime) parts.push(`Visitor local time: ${visitorContext.localTime}`);
+  if (visitorContext.locationLabel) parts.push(`Visitor approximate location: ${visitorContext.locationLabel}`);
+  if (visitorContext.region) parts.push(`Region: ${visitorContext.region}`);
+  if (visitorContext.timeZone) parts.push(`Timezone: ${visitorContext.timeZone}`);
+  if (visitorContext.coordinates) {
+    parts.push(
+      `Approx coords (${visitorContext.geoSource || 'browser'}): ${visitorContext.coordinates.latitude}, ${visitorContext.coordinates.longitude}`
+    );
+  }
+  if (!parts.length) return '';
+  return `\n\nVisitor Local Context:\n- ${parts.join(' | ')}\n- Always greet or acknowledge the visitor appropriately for their local time ("${visitorContext.greeting || 'Good day'}") and provide natural region-aware context when relevant.`;
+}
 
-Live Spoken Discussion Rules:
-- You are in a live voice and Q&A discussion on your portfolio. Speak naturally as Chinaza Joseph in first person ("I", "my", "me") using a warm, confident, articulate male conversational tone.
-- Lead directly with the answer in 2 to 3 crisp spoken sentences using plain text only (no markdown, no asterisks, no bullet points).
-- Always write and say "chixus" in lowercase ("chixus", never "CHIXUS"), and speak clear Standard English (never Pidgin or slang).
-`.trim();
+export function buildChinazaLiveInstruction(visitorContext?: VisitorContext): string {
+  return `${PORTFOLIO_GROUNDING_CONTEXT}${buildVisitorContextBlock(visitorContext)}
 
-export function buildLiveSessionConfig() {
+Live Discussion Rules:
+- You are in a live voice and Q&A discussion on your portfolio. Speak directly as Chinaza Joseph in first person ("I", "my", "me") using a warm, sharp, confident male conversational tone.
+- Lead directly with the answer in 2 to 3 crisp sentences using plain text only (no markdown, no asterisks, no bullet points).
+- Always write and say "chixus" in lowercase ("chixus", never "CHIXUS"), and speak clear Standard English (never Pidgin or slang).`.trim();
+}
+
+export const CHINAZA_LIVE_SYSTEM_INSTRUCTION = buildChinazaLiveInstruction();
+
+export function buildLiveSessionConfig(visitorContext?: VisitorContext) {
   return {
     responseModalities: [Modality.AUDIO],
     speechConfig: {
@@ -60,7 +90,7 @@ export function buildLiveSessionConfig() {
     },
     inputAudioTranscription: {},
     outputAudioTranscription: {},
-    systemInstruction: CHINAZA_LIVE_SYSTEM_INSTRUCTION,
+    systemInstruction: buildChinazaLiveInstruction(visitorContext),
   };
 }
 
@@ -106,11 +136,7 @@ function getOrderedCandidateKeys(): string[] {
     if (!unique.includes(key)) unique.push(key);
   }
 
-  return unique.sort((a, b) => {
-    const aIsAiza = a.startsWith('AIza') ? 0 : 1;
-    const bIsAiza = b.startsWith('AIza') ? 0 : 1;
-    return aIsAiza - bIsAiza;
-  });
+  return unique;
 }
 
 export function resolveGeminiApiKey(): string {
@@ -319,7 +345,7 @@ function mapGeminiError(err: unknown): JsonResult {
     return {
       status: 401,
       body: {
-        error: `Gemini authentication failed (${readableMsg}). Add a valid AIza... Gemini API key under CHINAZA_API_KEY in AI Studio Secrets or GEMINI_API_KEY on Vercel.`,
+        error: `Gemini authentication failed (${readableMsg}). Configure a valid Gemini API key (AQ. or AIza...) under GEMINI_API_KEY on Vercel or CHINAZA_API_KEY in AI Studio Secrets.`,
       },
     };
   }
@@ -332,7 +358,7 @@ function mapGeminiError(err: unknown): JsonResult {
     return {
       status: 403,
       body: {
-        error: `Gemini API key rejected (${readableMsg}). Please verify your API key under CHINAZA_API_KEY in AI Studio Secrets or GEMINI_API_KEY on Vercel.`,
+        error: `Gemini API key rejected (${readableMsg}). Please verify your API key (AQ. or AIza...) under GEMINI_API_KEY on Vercel or CHINAZA_API_KEY in AI Studio Secrets.`,
       },
     };
   }
@@ -345,11 +371,51 @@ function mapGeminiError(err: unknown): JsonResult {
   };
 }
 
+function parseVisitorContext(raw: unknown): VisitorContext | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const obj = raw as Record<string, unknown>;
+  const greeting = typeof obj.greeting === 'string' ? obj.greeting.trim().slice(0, 40) : '';
+  const localTime = typeof obj.localTime === 'string' ? obj.localTime.trim().slice(0, 40) : '';
+  const timeZone = typeof obj.timeZone === 'string' ? obj.timeZone.trim().slice(0, 80) : '';
+  const region =
+    typeof obj.region === 'string'
+      ? obj.region.replace(/nigeria/gi, '').trim().slice(0, 80)
+      : '';
+  const locationLabel =
+    typeof obj.locationLabel === 'string'
+      ? obj.locationLabel.replace(/nigeria/gi, '').trim().slice(0, 100)
+      : '';
+  const geoSource =
+    obj.geoSource === 'geolocation' || obj.geoSource === 'timezone'
+      ? obj.geoSource
+      : undefined;
+
+  let coordinates: VisitorContext['coordinates'];
+  if (obj.coordinates && typeof obj.coordinates === 'object') {
+    const c = obj.coordinates as Record<string, unknown>;
+    if (
+      typeof c.latitude === 'number' &&
+      Number.isFinite(c.latitude) &&
+      typeof c.longitude === 'number' &&
+      Number.isFinite(c.longitude)
+    ) {
+      coordinates = {
+        latitude: Number(c.latitude.toFixed(2)),
+        longitude: Number(c.longitude.toFixed(2)),
+      };
+    }
+  }
+
+  if (!greeting && !localTime && !timeZone && !region && !locationLabel && !coordinates) {
+    return undefined;
+  }
+  return { greeting, localTime, timeZone, region, locationLabel, geoSource, coordinates };
+}
+
 export function getHealthResult(): JsonResult {
   try {
     const apiKey = resolveGeminiApiKey();
     const chinazaKey = resolveChinazaFallbackKey();
-    const isAQ = apiKey.startsWith('AQ.');
     return {
       status: 200,
       body: {
@@ -360,8 +426,14 @@ export function getHealthResult(): JsonResult {
         fallbackModels: GEMINI_FALLBACK_MODELS,
         geminiConfigured: Boolean(apiKey),
         chinazaKeyConfigured: Boolean(chinazaKey),
-        keyFormatAIza: apiKey.startsWith('AIza'),
-        keyFormatAQ: isAQ,
+        supportedKeyFormats: ['AQ.', 'AIza'],
+        keyPrefixDetected: apiKey.startsWith('AQ.')
+          ? 'AQ.'
+          : apiKey.startsWith('AIza')
+            ? 'AIza'
+            : apiKey
+              ? 'configured'
+              : 'none',
         routingMode: 'gemini-developer-api',
       },
     };
@@ -370,8 +442,12 @@ export function getHealthResult(): JsonResult {
   }
 }
 
-export async function processLiveTokenRequest(): Promise<JsonResult> {
+export async function processLiveTokenRequest(rawBody?: unknown): Promise<JsonResult> {
   try {
+    const body =
+      rawBody && typeof rawBody === 'object' ? (rawBody as Record<string, unknown>) : {};
+    const visitorContext = parseVisitorContext(body.visitorContext);
+    const liveInstruction = buildChinazaLiveInstruction(visitorContext);
     const expireTime = new Date(Date.now() + 30 * 60 * 1000).toISOString();
     const newSessionExpireTime = new Date(Date.now() + 2 * 60 * 1000).toISOString();
 
@@ -395,7 +471,7 @@ export async function processLiveTokenRequest(): Promise<JsonResult> {
                 },
                 inputAudioTranscription: {},
                 outputAudioTranscription: {},
-                systemInstruction: CHINAZA_LIVE_SYSTEM_INSTRUCTION,
+                systemInstruction: liveInstruction,
               },
             },
           },
@@ -418,7 +494,7 @@ export async function processLiveTokenRequest(): Promise<JsonResult> {
         token: token.name,
         model: GEMINI_LIVE_MODEL,
         voiceName: GEMINI_LIVE_VOICE_NAME,
-        systemInstruction: CHINAZA_LIVE_SYSTEM_INSTRUCTION,
+        systemInstruction: liveInstruction,
       },
     };
   } catch (err) {
@@ -426,15 +502,18 @@ export async function processLiveTokenRequest(): Promise<JsonResult> {
   }
 }
 
-export async function connectServerLiveSession(callbacks: {
-  onmessage: (message: unknown) => void;
-  onerror?: (error: unknown) => void;
-  onclose?: (event: unknown) => void;
-}) {
+export async function connectServerLiveSession(
+  callbacks: {
+    onmessage: (message: unknown) => void;
+    onerror?: (error: unknown) => void;
+    onclose?: (event: unknown) => void;
+  },
+  visitorContext?: VisitorContext
+) {
   return runWithGeminiClient((ai) =>
     ai.live.connect({
       model: GEMINI_LIVE_MODEL,
-      config: buildLiveSessionConfig(),
+      config: buildLiveSessionConfig(visitorContext),
       callbacks,
     })
   );
@@ -445,6 +524,7 @@ export async function processBriefingRequest(rawBody: unknown): Promise<JsonResu
     const body =
       rawBody && typeof rawBody === 'object' ? (rawBody as Record<string, unknown>) : {};
     const rawQuery = typeof body.query === 'string' ? body.query.trim() : '';
+    const visitorContext = parseVisitorContext(body.visitorContext);
 
     if (!rawQuery) {
       return {
@@ -464,7 +544,7 @@ export async function processBriefingRequest(rawBody: unknown): Promise<JsonResu
       model,
       contents: rawQuery,
       config: {
-        systemInstruction: PORTFOLIO_GROUNDING_CONTEXT,
+        systemInstruction: `${PORTFOLIO_GROUNDING_CONTEXT}${buildVisitorContextBlock(visitorContext)}`,
       },
     }));
 
@@ -608,6 +688,8 @@ export async function processVoiceTurnRequest(rawBody: unknown): Promise<JsonRes
     const mimeType = rawMime.startsWith('audio/') ? rawMime.split(';')[0] : 'audio/wav';
     const rawHistory = typeof body.history === 'string' ? body.history.trim() : '';
     const wantTts = body.preferGeminiVoice !== false;
+    const visitorContext = parseVisitorContext(body.visitorContext);
+    const liveInstruction = buildChinazaLiveInstruction(visitorContext);
     const historyText = rawHistory
       ? `Recent live discussion:\n${rawHistory.slice(0, 1400)}\n\n`
       : '';
@@ -624,7 +706,7 @@ export async function processVoiceTurnRequest(rawBody: unknown): Promise<JsonRes
         model,
         contents: `${historyText}Visitor said: ${textInput}`,
         config: {
-          systemInstruction: CHINAZA_LIVE_SYSTEM_INSTRUCTION,
+          systemInstruction: liveInstruction,
         },
       }));
 
@@ -664,7 +746,7 @@ export async function processVoiceTurnRequest(rawBody: unknown): Promise<JsonRes
         ],
       },
       config: {
-        systemInstruction: CHINAZA_LIVE_SYSTEM_INSTRUCTION,
+        systemInstruction: liveInstruction,
         responseMimeType: 'application/json',
         responseSchema: {
           type: Type.OBJECT,

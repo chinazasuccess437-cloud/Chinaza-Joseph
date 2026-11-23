@@ -9,6 +9,13 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { BrandLoaderIcon } from './BrandLoaderIcon';
+import {
+  ApproximateGeoLocation,
+  buildInitialPersonaGreeting,
+  detectApproximateBrowserLocation,
+  detectVisitorTimeAndLocation,
+  VisitorLocationContext,
+} from '../lib/visitorContext';
 
 type LivePhase = 'idle' | 'connecting' | 'listening' | 'thinking' | 'speaking';
 type LiveSession = Awaited<ReturnType<InstanceType<typeof GoogleGenAI>['live']['connect']>>;
@@ -37,11 +44,12 @@ interface VoiceTurnResponse {
 
 const GEMINI_LIVE_MODEL = 'gemini-3.8-live';
 const GEMINI_LIVE_VOICE_NAME = 'Charon' as const;
+const INITIAL_GREETING_ID = 'initial-greeting';
 
 const DISCUSSION_TOPICS = [
-  'Tell me about chixus and what problem you are solving',
+  'What are you building now with chixus and what investor opportunity is open?',
   'How does your Multi-Model Orchestration & HITL work?',
-  'What drives your focus in robotics, AI, and engineering?',
+  'Tell me about your background, robotics focus & long-term vision',
   'Walk me through Looma, Gloweave, Qorvex, and ShopSpurt™',
 ];
 
@@ -113,13 +121,27 @@ export function SystemsIntelligenceConsole() {
   const [micLevel, setMicLevel] = useState(0);
   const [speakReplies, setSpeakReplies] = useState(true);
   const [voiceError, setVoiceError] = useState('');
-  const [conversation, setConversation] = useState<ConversationEntry[]>([]);
+  const [visitorContext, setVisitorContext] = useState<VisitorLocationContext>(() =>
+    detectVisitorTimeAndLocation()
+  );
+  const [conversation, setConversation] = useState<ConversationEntry[]>(() => {
+    const initialCtx = detectVisitorTimeAndLocation();
+    return [
+      {
+        id: INITIAL_GREETING_ID,
+        speaker: 'Chinaza',
+        text: buildInitialPersonaGreeting(initialCtx),
+      },
+    ];
+  });
   const [questionInput, setQuestionInput] = useState('');
 
   const discussionActiveRef = useRef(false);
   const phaseRef = useRef<LivePhase>('idle');
   const speakRepliesRef = useRef(true);
-  const conversationRef = useRef<ConversationEntry[]>([]);
+  const conversationRef = useRef<ConversationEntry[]>(conversation);
+  const visitorContextRef = useRef<VisitorLocationContext>(visitorContext);
+  const geoLocationRef = useRef<ApproximateGeoLocation | null>(null);
   const liveSessionRef = useRef<LiveSession | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const inputAudioCtxRef = useRef<AudioContext | null>(null);
@@ -150,6 +172,38 @@ export function SystemsIntelligenceConsole() {
     conversationRef.current = conversation;
     threadBottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, [conversation]);
+
+  useEffect(() => {
+    visitorContextRef.current = visitorContext;
+  }, [visitorContext]);
+
+  useEffect(() => {
+    const syncVisitorContext = (geo: ApproximateGeoLocation | null = geoLocationRef.current) => {
+      const next = detectVisitorTimeAndLocation(geo);
+      visitorContextRef.current = next;
+      setVisitorContext(next);
+      setConversation((prev) =>
+        prev.map((entry) =>
+          entry.id === INITIAL_GREETING_ID
+            ? { ...entry, text: buildInitialPersonaGreeting(next) }
+            : entry
+        )
+      );
+    };
+
+    syncVisitorContext();
+    const interval = window.setInterval(() => syncVisitorContext(), 30000);
+
+    // Detect approximate location via the browser's Geolocation API for region-specific greeting and context
+    void detectApproximateBrowserLocation().then((geo) => {
+      if (geo) {
+        geoLocationRef.current = geo;
+        syncVisitorContext(geo);
+      }
+    });
+
+    return () => window.clearInterval(interval);
+  }, []);
 
   const stopScheduledNativePlayback = useCallback(() => {
     for (const node of scheduledSourcesRef.current) {
@@ -438,9 +492,29 @@ export function SystemsIntelligenceConsole() {
       inputAudioCtxRef.current = inputCtx;
       ensureOutputAudioContext();
 
+      if (!geoLocationRef.current) {
+        const geo = await detectApproximateBrowserLocation(2500);
+        if (geo) {
+          geoLocationRef.current = geo;
+        }
+      }
+
+      const activeVisitorContext = detectVisitorTimeAndLocation(geoLocationRef.current);
+      visitorContextRef.current = activeVisitorContext;
+      setVisitorContext(activeVisitorContext);
+      setConversation((prev) =>
+        prev.map((entry) =>
+          entry.id === INITIAL_GREETING_ID
+            ? { ...entry, text: buildInitialPersonaGreeting(activeVisitorContext) }
+            : entry
+        )
+      );
+
       // Fetch ephemeral Gemini Live token with voiceName: 'Charon' locked in server-side liveConnectConstraints
       const tokenRes = await fetch('/api/ai/live-token', {
         method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ visitorContext: activeVisitorContext }),
       });
 
       if (tokenRes.ok) {
@@ -496,6 +570,13 @@ export function SystemsIntelligenceConsole() {
         discussionActiveRef.current = true;
         setDiscussionActive(true);
         setPhase('listening');
+
+        const hasVisitorTurns = conversationRef.current.some((e) => e.speaker === 'You');
+        if (!hasVisitorTurns) {
+          session.sendRealtimeInput({
+            text: `${activeVisitorContext.greeting}! Acknowledge the visitor in ${activeVisitorContext.locationLabel} briefly in first person as Chinaza Joseph, mention your focus on building chixus, and invite them to ask a question.`,
+          });
+        }
 
         attachMicCapture(stream, inputCtx, (base64Pcm) => {
           void sessionPromise.then((activeSession) => {
@@ -569,6 +650,7 @@ export function SystemsIntelligenceConsole() {
             text: cleanQuestion,
             history: recentHistory,
             preferGeminiVoice: speakRepliesRef.current,
+            visitorContext: detectVisitorTimeAndLocation(geoLocationRef.current),
           }),
         });
 
@@ -617,24 +699,25 @@ export function SystemsIntelligenceConsole() {
     livePhase === 'connecting'
       ? 'Connecting live voice session…'
       : livePhase === 'listening'
-        ? 'Live with Chinaza — speak or type anytime'
+        ? `${visitorContext.greeting} — live with Chinaza`
         : livePhase === 'thinking'
           ? 'Thinking through your question…'
           : livePhase === 'speaking'
             ? 'Chinaza speaking live…'
-            : 'Live Discussion with Chinaza';
+            : `${visitorContext.greeting} — Talk Live with Chinaza`;
 
   return (
     <div className="living-glass-elevated rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
       <div className="space-y-2">
         <p className="text-xs font-medium text-[#35D6E8] tracking-wide">
-          Live Discussion
+          {visitorContext.greeting} · {visitorContext.localTime}
+          {visitorContext.locationLabel ? ` (${visitorContext.locationLabel})` : ''}
         </p>
         <h3 className="font-display text-xl sm:text-2xl font-bold text-[#F1F5F9]">
           Talk &amp; Discuss Live with Chinaza
         </h3>
         <p className="text-sm text-[#D4DFEC] leading-relaxed">
-          Speak hands-free or ask any question directly about my work, chixus, values, and systems in one real-time discussion.
+          {visitorContext.greeting}. I&rsquo;m Chinaza Joseph—focused right now on building chixus and connecting with serious investors and builders. Speak live or ask any question below.
         </p>
       </div>
 

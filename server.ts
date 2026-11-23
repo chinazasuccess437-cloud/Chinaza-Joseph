@@ -36,11 +36,11 @@ async function startServer() {
   });
 
   // Ephemeral Gemini Live API session token with voiceName: 'Charon' locked in liveConnectConstraints
-  const handleLiveToken = async (_req: Request, res: Response) => {
+  const handleLiveToken = async (req: Request, res: Response) => {
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Cache-Control', 'no-store');
     try {
-      const result = await processLiveTokenRequest();
+      const result = await processLiveTokenRequest(req.method === 'POST' ? req.body : undefined);
       res.status(result.status).json(result.body);
     } catch (err) {
       res.status(500).json({
