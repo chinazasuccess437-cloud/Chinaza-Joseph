@@ -155,7 +155,7 @@ export function ProjectsShowcaseSection() {
                     </div>
                     {project.version && (
                       <span className="font-mono text-xs font-semibold text-[#35D6E8] tabular-nums">
-                        {project.version}
+                        {project.id === 'chixus' ? `Current · ${project.version}` : project.version}
                       </span>
                     )}
                   </div>
@@ -209,7 +209,7 @@ export function ProjectsShowcaseSection() {
                           ·
                         </span>
                         <span className="font-mono text-xs font-semibold text-[#F1F5F9] tabular-nums">
-                          {activeSpotlight.version}
+                          {activeSpotlight.id === 'chixus' ? `Current release · ${activeSpotlight.version}` : activeSpotlight.version}
                         </span>
                       </>
                     )}
@@ -346,7 +346,7 @@ export function ProjectsShowcaseSection() {
                     <StatusBadge status={modalProject.status} />
                     {modalProject.version && (
                       <span className="font-mono text-xs text-[#F1F5F9] tabular-nums">
-                        {modalProject.version}
+                        {modalProject.id === 'chixus' ? `Current release · ${modalProject.version}` : modalProject.version}
                       </span>
                     )}
                   </div>
