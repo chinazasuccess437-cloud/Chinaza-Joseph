@@ -76,20 +76,22 @@ const PERSON_PHOTOS: Record<string, PhotoConfig> = {
 function ProfileAvatar({
   name,
   initials,
+  avatarUrl,
   sizeClass = 'w-16 h-16 rounded-2xl',
   accentBorderClass = 'border-[#35D6E8]/35',
   initialsColorClass = 'text-[#35D6E8]',
 }: {
   name: string;
   initials: string;
+  avatarUrl?: string;
   sizeClass?: string;
   accentBorderClass?: string;
   initialsColorClass?: string;
 }) {
   const photo = PERSON_PHOTOS[name];
-  const [src, setSrc] = useState(photo?.primary ?? '');
+  const [src, setSrc] = useState(photo?.primary ?? avatarUrl ?? '');
 
-  if (photo && src) {
+  if ((photo || avatarUrl) && src) {
     return (
       <div
         className={`${sizeClass} relative overflow-hidden border ${accentBorderClass} bg-[#090D14] shrink-0`}
@@ -100,13 +102,13 @@ function ProfileAvatar({
           loading="lazy"
           referrerPolicy="no-referrer"
           onError={() => {
-            if (src !== photo.fallback) {
+            if (photo?.fallback && src !== photo.fallback) {
               setSrc(photo.fallback);
             } else {
               setSrc('');
             }
           }}
-          className={`w-full h-full object-cover ${photo.positionClass}`}
+          className={`w-full h-full object-cover ${photo?.positionClass ?? ''}`}
         />
       </div>
     );
@@ -232,6 +234,7 @@ export function TeamCollaborationsSection() {
                 <ProfileAvatar
                   name={member.name}
                   initials={member.initials}
+                  avatarUrl={member.avatarUrl}
                   sizeClass="w-14 h-14 rounded-2xl"
                   accentBorderClass="border-[#35D6E8]/30"
                   initialsColorClass="text-[#35D6E8]"
