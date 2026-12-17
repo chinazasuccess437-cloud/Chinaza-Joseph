@@ -45,7 +45,26 @@ export function AboutMethodologySection() {
               Rather than treating AI as an autonomous black box—or claiming to hand-write every line manually—I direct structured multi-model workflows where human architectural reasoning and independent validation govern every system invariant.
             </p>
 
-            {/* Education Block */}
+            {/* Verified GitHub contribution snapshot */}
+            <div className="pt-3 space-y-3">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#35D6E8]">
+                <Cpu className="w-4 h-4" />
+                <span>GitHub Activity</span>
+              </div>
+              <div className="living-glass rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="space-y-1">
+                  <div className="font-display text-3xl font-bold text-[#F1F5F9] tabular-nums">1,229</div>
+                  <div className="text-sm font-medium text-[#F1F5F9]">GitHub contributions</div>
+                  <p className="text-xs text-[#B8C5D6]">Profile total shown for the last year · coding journey began September 2026</p>
+                </div>
+                <a href="https://github.com/chinazasuccess437-cloud" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#35D6E8] hover:text-[#5ce1f0] whitespace-nowrap">
+                  <span>View GitHub profile</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+
+        {/* Education Block */}
             <div className="pt-3 space-y-3">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#35D6E8]">
                 <GraduationCap className="w-4 h-4" />
