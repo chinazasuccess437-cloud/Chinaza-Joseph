@@ -250,7 +250,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'chixus',
     name: 'CHIXUS',
     tagline: 'AI-Assisted Hardware Diagnostics & Industrial Intelligence Platform',
-    version: 'v1.23.4',
+    version: 'v1.29.0',
     status: 'LIVE',
     filterGroup: 'live',
     attribution: 'Chinaza Joseph and Stephen Oni',
