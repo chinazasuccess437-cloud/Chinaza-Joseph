@@ -49,7 +49,7 @@ function PreviewMetric({ label, value, accent }: { label: string; value: string;
 
 function AtlasPreview() {
   const [view, setView] = useState<'profile' | 'relationships' | 'model'>('profile');
-  return <PreviewShell accent="#6D9EFF" icon={<BarChart3 className="w-4 h-4" />} title="Local-First Data Analysis Workspace" stage="Live Application">
+  return <PreviewShell accent="#6D9EFF" icon={<BarChart3 className="w-4 h-4" />} title="Atlas Data Analysis Workflow" stage="Live Application">
     <div className="flex flex-wrap gap-1.5">
       {(['profile', 'relationships', 'model'] as const).map(tab => <button key={tab} onClick={() => setView(tab)} className={view === tab ? "px-3 py-1.5 rounded-lg text-[11px] border bg-[#6D9EFF]/15 border-[#6D9EFF] text-white capitalize" : "px-3 py-1.5 rounded-lg text-[11px] border bg-[#101722] border-[#B8C5D6]/15 text-[#B8C5D6] capitalize"}>{tab}</button>)}
     </div>
@@ -64,7 +64,7 @@ function AtlasPreview() {
 
 function VisionPreview() {
   const [stage, setStage] = useState<'detect' | 'edit' | 'export'>('detect');
-  return <PreviewShell accent="#9B83FF" icon={<ScanSearch className="w-4 h-4"/>} title="Computer-Vision Annotation Workspace" stage="Live Application">
+  return <PreviewShell accent="#9B83FF" icon={<ScanSearch className="w-4 h-4"/>} title="Vision Labeling Workflow" stage="Live Application">
     <div className="flex flex-wrap gap-1.5">{(['detect','edit','export'] as const).map(tab => <button key={tab} onClick={() => setStage(tab)} className={stage === tab ? "px-3 py-1.5 rounded-lg text-[11px] border bg-[#9B83FF]/15 border-[#9B83FF] text-white capitalize" : "px-3 py-1.5 rounded-lg text-[11px] border bg-[#101722] border-[#B8C5D6]/15 text-[#B8C5D6] capitalize"}>{tab}</button>)}</div>
     {stage === 'detect' && <div className="rounded-xl bg-[#101722] border border-[#9B83FF]/25 p-4 space-y-2"><div className="flex justify-between text-[11px] text-[#B8C5D6]"><span>Image input</span><span>Pretrained detector</span></div><div className="h-20 border border-dashed border-[#9B83FF]/40 rounded-lg flex items-center justify-center text-xs text-[#9B83FF]">Object proposals · Confidence filtering</div></div>}
     {stage === 'edit' && <div className="grid grid-cols-2 gap-2 text-xs"><div className="rounded-xl bg-[#101722] p-3 text-[#F1F5F9]">Editable bounding boxes</div><div className="rounded-xl bg-[#101722] p-3 text-[#F1F5F9]">Manual labels &amp; QA checks</div></div>}
@@ -75,7 +75,7 @@ function VisionPreview() {
 
 function NeuralPreview() {
   const [optimizer, setOptimizer] = useState<'Adam' | 'SGD'>('Adam');
-  return <PreviewShell accent="#43C6A5" icon={<Network className="w-4 h-4"/>} title="Interactive Neural-Network Learning Lab" stage="Live Application">
+  return <PreviewShell accent="#43C6A5" icon={<Network className="w-4 h-4"/>} title="Neural Network Training Workflow" stage="Live Application">
     <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 items-center">
       <div className="sm:col-span-3 rounded-xl bg-[#101722] border border-[#43C6A5]/20 p-4"><div className="flex items-center justify-around gap-2">
         {[2,3,2].map((count, layer) => <div key={layer} className="flex flex-col gap-2">{Array.from({length:count}).map((_,i)=><span key={i} className="w-5 h-5 rounded-full border border-[#43C6A5] bg-[#43C6A5]/15"/>)}</div>)}
@@ -88,7 +88,7 @@ function NeuralPreview() {
 
 function PromptArenaPreview() {
   const [mode, setMode] = useState<'compare' | 'score' | 'guardrails'>('compare');
-  return <PreviewShell accent="#F0A35E" icon={<MessageSquareText className="w-4 h-4"/>} title="Prompt Engineering & Evaluation Workspace" stage="Live Application">
+  return <PreviewShell accent="#F0A35E" icon={<MessageSquareText className="w-4 h-4"/>} title="Prompt Arena Evaluation Workflow" stage="Live Application">
     <div className="flex flex-wrap gap-1.5">{(['compare','score','guardrails'] as const).map(tab=><button key={tab} onClick={() => setMode(tab)} className={mode === tab ? "px-3 py-1.5 rounded-lg border text-[11px] capitalize bg-[#F0A35E]/15 border-[#F0A35E] text-white" : "px-3 py-1.5 rounded-lg border text-[11px] capitalize bg-[#101722] border-[#B8C5D6]/15 text-[#B8C5D6]"}>{tab}</button>)}</div>
     {mode === 'compare' && <div className="grid grid-cols-2 gap-2"><div className="rounded-xl bg-[#101722] border border-[#F0A35E]/25 p-3 text-xs text-[#F1F5F9]">Prompt A<div className="mt-2 text-[10px] text-[#B8C5D6]">Instruction structure</div></div><div className="rounded-xl bg-[#101722] border border-[#F0A35E]/25 p-3 text-xs text-[#F1F5F9]">Prompt B<div className="mt-2 text-[10px] text-[#B8C5D6]">Constraint coverage</div></div></div>}
     {mode === 'score' && <div className="grid grid-cols-2 gap-2"><PreviewMetric label="Structure" value="Heuristic score" accent="#F0A35E"/><PreviewMetric label="Coverage" value="Phrase checks" accent="#F0A35E"/></div>}
@@ -99,7 +99,7 @@ function PromptArenaPreview() {
 
 function MeiterPreview() {
   const [panel, setPanel] = useState<'draft' | 'approval' | 'knowledge'>('draft');
-  return <PreviewShell accent="#8B5CF6" icon={<BrainCircuit className="w-4 h-4"/>} title="X Presence & Content Operations Workspace" stage="Live Application">
+  return <PreviewShell accent="#8B5CF6" icon={<BrainCircuit className="w-4 h-4"/>} title="Meiter X Engagement Workflow" stage="Live Application">
     <div className="flex flex-wrap gap-1.5">{([{id:'draft',label:'Draft & Reply'},{id:'approval',label:'Human Approval'},{id:'knowledge',label:'Knowledge Engine'}] as const).map(tab=><button key={tab.id} onClick={() => setPanel(tab.id)} className={panel === tab.id ? "px-3 py-1.5 rounded-lg border text-[11px] bg-[#8B5CF6]/15 border-[#8B5CF6] text-white" : "px-3 py-1.5 rounded-lg border text-[11px] bg-[#101722] border-[#B8C5D6]/15 text-[#B8C5D6]"}>{tab.label}</button>)}</div>
     {panel === 'draft' && <div className="rounded-xl bg-[#101722] p-3 space-y-2"><div className="flex items-center gap-2 text-xs text-[#F1F5F9]"><MessageSquareText className="w-4 h-4 text-[#8B5CF6]"/>Post &amp; comment-reply drafting</div><div className="text-[11px] text-[#B8C5D6]">Qorvex-assisted content · Account-aware context · Draft review</div></div>}
     {panel === 'approval' && <div className="rounded-xl bg-[#101722] p-3 space-y-2"><div className="flex items-center gap-2 text-xs text-[#F1F5F9]"><Shield className="w-4 h-4 text-[#8B5CF6]"/>Approval required before publishing</div><div className="grid grid-cols-3 gap-2 text-center text-[10px] text-[#B8C5D6]"><span className="rounded-lg border border-[#8B5CF6]/20 p-2">Review</span><span className="rounded-lg border border-[#8B5CF6]/20 p-2">Edit</span><span className="rounded-lg border border-[#8B5CF6]/20 p-2">Approve</span></div></div>}
@@ -116,7 +116,7 @@ function ChixusPreview() {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#B8C5D6]/12 pb-3">
         <div className="flex items-center gap-2 text-xs font-medium text-[#F1F5F9]">
           <Camera className="w-4 h-4 text-[#35D6E8]" />
-          <span>Online-First Inspection Workspace</span>
+          <span>CHIXUS Diagnostic Workflow</span>
         </div>
         <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[#101722] border border-[#B8C5D6]/12">
           {(['inspect', 'reason', 'guide'] as const).map((tab) => (
@@ -208,7 +208,7 @@ function LoomaPreview() {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#B8C5D6]/12 pb-3">
         <div className="flex items-center gap-2 text-xs font-medium text-[#F1F5F9]">
           <Sliders className="w-4 h-4 text-[#35D6E8]" />
-          <span>Interactive Motion &amp; State Canvas</span>
+          <span>Looma Motion Design Workflow</span>
         </div>
         <button
           type="button"
@@ -308,7 +308,7 @@ function GloweavePreview() {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#B8C5D6]/12 pb-3">
         <div className="flex items-center gap-2 text-xs font-medium text-[#F1F5F9]">
           <GitBranch className="w-4 h-4 text-[#8B70FF]" />
-          <span>Core Workflow: Discover → Match → Solve</span>
+          <span>Gloweave Problem-to-Solution Workflow</span>
         </div>
         <span className="text-[11px] text-[#B8C5D6]">Development Architecture</span>
       </div>
@@ -351,7 +351,7 @@ function QorvexPreview() {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#B8C5D6]/12 pb-3">
         <div className="flex items-center gap-2 text-xs font-medium text-[#F1F5F9]">
           <Layers className="w-4 h-4 text-[#B8C5D6]" />
-          <span>Independent Platform Boundary Blueprint</span>
+          <span>Qorvex Independent Platform Architecture</span>
         </div>
         <span className="text-[11px] text-[#B8C5D6]">Architecture Stage</span>
       </div>
@@ -382,7 +382,7 @@ function ShopSpurtPreview() {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#B8C5D6]/12 pb-3">
         <div className="flex items-center gap-2 text-xs font-medium text-[#F1F5F9]">
           <Shield className="w-4 h-4 text-[#35D6E8]" />
-          <span>Conceptual Architecture Preview — SELL OUT Workflow</span>
+          <span>ShopSpurt™ Conceptual Architecture — SELL OUT Workflow</span>
         </div>
         <span className="text-[11px] text-[#B8C5D6]/75">Product Vision</span>
       </div>
