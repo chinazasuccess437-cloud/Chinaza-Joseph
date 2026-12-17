@@ -152,7 +152,7 @@ export const AUDIENCE_VALUE_PROPOSITIONS: AudienceValueItem[] = [
     audience: 'For Investors & Venture Evaluators',
     focus: 'Execution Clarity & Stage Honesty',
     summary:
-      'Separates live platforms (CHIXUS, Looma) from active builds (Gloweave) and architectural systems (Qorvex, ShopSpurt™)—pairing founder product direction with disciplined scope and clear problem framing.',
+      'Separates live platforms (CHIXUS, Looma, Meiter, Atlas Data Analyst, Vision Label Studio, Neural Playground, Prompt Arena) from active builds (Gloweave) and architectural systems (Qorvex, ShopSpurt™)—pairing founder product direction with disciplined scope and clear problem framing.',
   },
   {
     audience: 'For Hiring Managers & Engineering Leads',
@@ -765,7 +765,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'Delivery',
     question: 'How do initiatives progress from architectural blueprint to live release?',
     answer:
-      'Every venture follows a transparent seven-stage engineering sequence: Problem Definition, System Topology Design, Multi-Model Benchmarking, Prompt Architecture, Modular Implementation, Validation, and HITL Sign-Off. This clarity separates live production platforms (CHIXUS, Looma) from active builds (Gloweave) and pure architecture stages (Qorvex, ShopSpurt™).',
+      'Every venture follows a transparent seven-stage engineering sequence: Problem Definition, System Topology Design, Multi-Model Benchmarking, Prompt Architecture, Modular Implementation, Validation, and HITL Sign-Off. This clarity separates live production platforms (CHIXUS, Looma, Meiter, Atlas Data Analyst, Vision Label Studio, Neural Playground, Prompt Arena) from active builds (Gloweave) and pure architecture stages (Qorvex, ShopSpurt™).',
   },
   {
     id: 'consulting-engagement',
