@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import chixusIcon from '../assets/icons/chixus-icon.png';
 import loomaIconSvg from '../assets/icons/looma-icon.svg';
 import loomaIconPng from '../assets/icons/looma-icon.png';
@@ -29,7 +29,7 @@ const FALLBACK_ASSETS: Record<ProjectItem['id'], string> = {
   'vision-label-studio': 'https://raw.githubusercontent.com/chinazasuccess437-cloud/vision-label-studio/main/public/icons/vision.svg',
   'neural-playground': 'https://raw.githubusercontent.com/chinazasuccess437-cloud/neural-playground/main/public/icons/neural.svg',
   'prompt-arena': 'https://raw.githubusercontent.com/chinazasuccess437-cloud/prompt-arena/main/public/icons/prompt-arena.svg',
-  meiter: 'https://meiter.vercel.app/favicon.ico',
+  meiter: 'https://raw.githubusercontent.com/chinazasuccess437-cloud/Meiter-frontend/main/public/meiter-icon.svg',
 };
 
 const PRIMARY_ASSETS: Record<ProjectItem['id'], { src: string; alt: string; frameClass: string }> = {
@@ -79,7 +79,7 @@ const PRIMARY_ASSETS: Record<ProjectItem['id'], { src: string; alt: string; fram
     frameClass: 'border-[#F0A35E]/35 bg-[#090D14] shadow-[0_8px_24px_-6px_rgba(240,163,94,0.3)]',
   },
   meiter: {
-    src: 'https://meiter.vercel.app/favicon.ico',
+    src: 'https://raw.githubusercontent.com/chinazasuccess437-cloud/Meiter-frontend/main/public/meiter-icon.svg',
     alt: 'Meiter application icon',
     frameClass: 'border-[#8B9CFF]/35 bg-[#090D14] shadow-[0_8px_24px_-6px_rgba(139,156,255,0.3)]',
   },
@@ -89,23 +89,34 @@ export function ProjectIcon({ projectId, size = 'md', className = '' }: ProjectI
   const sizeClass = SIZE_CLASSES[size];
   const config = PRIMARY_ASSETS[projectId];
   const [src, setSrc] = useState(config.src);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setSrc(config.src);
+    setFailed(false);
+  }, [config.src, projectId]);
 
   return (
     <div
       className={`${sizeClass} relative overflow-hidden border ${config.frameClass} shrink-0 ${className}`}
     >
-      <img
-        src={src}
-        alt={config.alt}
-        referrerPolicy="no-referrer"
-        onError={() => {
-          const fallback = FALLBACK_ASSETS[projectId];
-          if (src !== fallback) {
-            setSrc(fallback);
-          }
-        }}
-        className="w-full h-full object-cover"
-      />
+      {failed ? (
+        <span aria-label={config.alt} className="flex h-full w-full items-center justify-center text-xl font-bold text-white">
+          {projectId === 'meiter' ? 'M' : projectId === 'chixus' ? 'C' : projectId.slice(0, 1).toUpperCase()}
+        </span>
+      ) : (
+        <img
+          src={src}
+          alt={config.alt}
+          referrerPolicy="no-referrer"
+          onError={() => {
+            const fallback = FALLBACK_ASSETS[projectId];
+            if (src !== fallback) setSrc(fallback);
+            else setFailed(true);
+          }}
+          className="w-full h-full object-cover"
+        />
+      )}
     </div>
   );
 }
