@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'r
 import {
   AlertCircle,
   Camera,
+  Globe2,
   CheckCircle2,
   Loader2,
   LogOut,
@@ -15,6 +16,10 @@ import { usePerspectives } from '../context/PerspectivesContext';
 import { compressProfileImage } from '../lib/firebase';
 
 function SocialAppIcon({ label }: { label: string }) {
+  if (label === 'Lounge AI') {
+    return <Globe2 className="w-6 h-6" aria-hidden="true" />;
+  }
+
   if (label === 'GitHub') {
     return (
       <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current" aria-hidden="true">
