@@ -14,36 +14,54 @@ import { InitialLoadingSplash } from './components/InitialLoadingSplash';
 
 export default function App() {
   return (
-    <ErrorBoundary>
-      <InitialLoadingSplash />
-      <PerspectivesProvider>
-        <div className="relative min-h-screen bg-[#090D14] text-[#F1F5F9] overflow-x-clip">
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#35D6E8] focus:text-[#090D14] focus:font-semibold"
-          >
-            Skip to main content
-          </a>
+    <PerspectivesProvider>
+      <div className="relative min-h-screen bg-[#090D14] text-[#F1F5F9] overflow-x-clip">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#35D6E8] focus:text-[#090D14] focus:font-semibold"
+        >
+          Skip to main content
+        </a>
 
-          {/* Living Systems 3D Spatial Backdrop */}
+        <ErrorBoundary sectionName="Loading animation">
+          <InitialLoadingSplash />
+        </ErrorBoundary>
+
+        <ErrorBoundary sectionName="3D systems background">
           <LivingSystemsCanvas />
+        </ErrorBoundary>
 
-          {/* Top Navigation */}
+        <ErrorBoundary sectionName="Navigation">
           <Navbar />
+        </ErrorBoundary>
 
-          {/* Main Content Flow */}
-          <main id="main-content" className="relative z-10">
+        <main id="main-content" className="relative z-10">
+          <ErrorBoundary sectionName="Introduction">
             <HeroSection />
+          </ErrorBoundary>
+          <ErrorBoundary sectionName="About and methodology">
             <AboutMethodologySection />
+          </ErrorBoundary>
+          <ErrorBoundary sectionName="Projects showcase">
             <ProjectsShowcaseSection />
+          </ErrorBoundary>
+          <ErrorBoundary sectionName="Capabilities">
             <CapabilitiesSection />
+          </ErrorBoundary>
+          <ErrorBoundary sectionName="Team and collaborations">
             <TeamCollaborationsSection />
+          </ErrorBoundary>
+          <ErrorBoundary sectionName="Shared perspectives">
             <TestimonialsSection />
+          </ErrorBoundary>
+          <ErrorBoundary sectionName="Frequently asked questions">
             <FAQSection />
+          </ErrorBoundary>
+          <ErrorBoundary sectionName="Contact and professional opportunities">
             <ContactFooterSection />
-          </main>
-        </div>
-      </PerspectivesProvider>
-    </ErrorBoundary>
+          </ErrorBoundary>
+        </main>
+      </div>
+    </PerspectivesProvider>
   );
 }
