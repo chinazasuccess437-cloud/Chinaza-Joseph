@@ -56,6 +56,7 @@ export interface ExecutiveProfile {
   role: string;
   summary: string;
   hasPortrait?: boolean;
+  linkedinUrl?: string;
 }
 
 export interface CoreMemberProfile {
@@ -488,8 +489,8 @@ export const EXECUTIVE_LEADERSHIP: ExecutiveProfile[] = [
   {
     name: 'Ikenna Joseph',
     initials: 'IJ',
-    role: 'CEO',
-    summary: 'Senior Technical Manager guiding executive strategy and enterprise execution.',
+    role: 'Industry Partner',
+    summary: 'Contributes industry perspective and supports strategic collaboration with CHIXUS Systems.',
   },
   {
     name: 'Chioma Joseph',
@@ -504,6 +505,7 @@ export const EXECUTIVE_LEADERSHIP: ExecutiveProfile[] = [
     summary:
       'Architects intelligent systems, multi-model orchestration pipelines, and resilient applications across CHIXUS Systems.',
     hasPortrait: true,
+    linkedinUrl: 'https://www.linkedin.com/in/chinaza-joseph-6b26053ab',
   },
 ];
 
