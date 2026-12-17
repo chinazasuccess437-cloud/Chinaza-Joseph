@@ -29,6 +29,7 @@ const FALLBACK_ASSETS: Record<ProjectItem['id'], string> = {
   'vision-label-studio': 'https://raw.githubusercontent.com/chinazasuccess437-cloud/vision-label-studio/main/public/icons/vision.svg',
   'neural-playground': 'https://raw.githubusercontent.com/chinazasuccess437-cloud/neural-playground/main/public/icons/neural.svg',
   'prompt-arena': 'https://raw.githubusercontent.com/chinazasuccess437-cloud/prompt-arena/main/public/icons/prompt-arena.svg',
+  meiter: 'https://meiter.vercel.app/favicon.ico',
 };
 
 const PRIMARY_ASSETS: Record<ProjectItem['id'], { src: string; alt: string; frameClass: string }> = {
@@ -76,6 +77,11 @@ const PRIMARY_ASSETS: Record<ProjectItem['id'], { src: string; alt: string; fram
     src: 'https://raw.githubusercontent.com/chinazasuccess437-cloud/prompt-arena/main/public/icons/prompt-arena.svg',
     alt: 'Prompt Arena application icon',
     frameClass: 'border-[#F0A35E]/35 bg-[#090D14] shadow-[0_8px_24px_-6px_rgba(240,163,94,0.3)]',
+  },
+  meiter: {
+    src: 'https://meiter.vercel.app/favicon.ico',
+    alt: 'Meiter application icon',
+    frameClass: 'border-[#8B9CFF]/35 bg-[#090D14] shadow-[0_8px_24px_-6px_rgba(139,156,255,0.3)]',
   },
 };
 
