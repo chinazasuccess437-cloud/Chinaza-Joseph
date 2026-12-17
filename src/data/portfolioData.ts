@@ -65,6 +65,7 @@ export interface CoreMemberProfile {
   role: string;
   summary: string;
   linkedinUrl?: string;
+  avatarUrl?: string;
 }
 
 export interface NetworkProfile {
@@ -692,6 +693,8 @@ export const CORE_ENGINEERING_MEMBERS: CoreMemberProfile[] = [
     initials: 'SO',
     role: 'CHIXUS Development Team',
     summary: 'Collaborating with Chinaza Joseph on the CHIXUS platform.',
+    linkedinUrl: 'https://www.linkedin.com/in/stephen-omololu',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/250673594?v=4',
   },
   {
     name: 'Emmanuel Bempong',
@@ -707,6 +710,7 @@ export const PROFESSIONAL_NETWORK: NetworkProfile[] = [
     name: 'James Freeborn',
     initials: 'JF',
     classification: 'Professional Connection',
+    linkedinUrl: 'https://www.linkedin.com/in/james-freeborn-242332239',
     description:
       'Technical discussions and exchanges around software development, engineering and AI systems.',
   },
