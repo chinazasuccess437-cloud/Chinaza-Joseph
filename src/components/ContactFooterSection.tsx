@@ -12,10 +12,15 @@ import {
   Upload,
 } from 'lucide-react';
 import { HERO_PROFILE } from '../data/portfolioData';
+import chixusIcon from '../assets/icons/chixus-icon.png';
 import { usePerspectives } from '../context/PerspectivesContext';
 import { compressProfileImage } from '../lib/firebase';
 
 function SocialAppIcon({ label }: { label: string }) {
+  if (label === 'CHIXUS Channel') {
+    return <img src={chixusIcon} alt="" className="w-8 h-8 object-contain" aria-hidden="true" />;
+  }
+
   if (label === 'Lounge AI') {
     return <Globe2 className="w-6 h-6" aria-hidden="true" />;
   }
