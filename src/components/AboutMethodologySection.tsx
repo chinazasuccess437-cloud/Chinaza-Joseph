@@ -64,6 +64,41 @@ export function AboutMethodologySection() {
               </div>
             </div>
 
+            {/* GitHub repository language snapshot */}
+            <div className="pt-3 space-y-3">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#35D6E8]">
+                <Cpu className="w-4 h-4" />
+                <span>Languages Across GitHub Repositories</span>
+              </div>
+              <div className="living-glass rounded-2xl px-5 py-4 space-y-4">
+                <div className="flex items-baseline justify-between gap-3">
+                  <div className="font-display text-2xl font-bold text-[#F1F5F9] tabular-nums">16 / 29</div>
+                  <span className="text-xs text-[#B8C5D6]">Repositories with a detected primary language</span>
+                </div>
+                <div className="space-y-3">
+                  {[
+                    { name: 'TypeScript', count: 11, percent: 68.75 },
+                    { name: 'Python', count: 3, percent: 18.75 },
+                    { name: 'HTML', count: 1, percent: 6.25 },
+                    { name: 'JavaScript', count: 1, percent: 6.25 },
+                  ].map((language) => (
+                    <div key={language.name} className="space-y-1.5">
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="text-[#F1F5F9] font-medium">{language.name}</span>
+                        <span className="text-[#B8C5D6] tabular-nums">{language.count} repos · {language.percent}%</span>
+                      </div>
+                      <div className="h-1.5 rounded-full bg-[#B8C5D6]/15 overflow-hidden">
+                        <div className="h-full rounded-full bg-[#35D6E8]" style={{ width: language.percent + '%' }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-xs text-[#B8C5D6] leading-relaxed">
+                  Based on GitHub's primary-language label for each repository, not total code bytes. 13 repositories currently have no detected primary language.
+                </p>
+              </div>
+            </div>
+
         {/* Education Block */}
             <div className="pt-3 space-y-3">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#35D6E8]">
