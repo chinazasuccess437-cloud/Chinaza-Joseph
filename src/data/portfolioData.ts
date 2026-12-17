@@ -5,7 +5,7 @@ export type ProjectStatus =
   | 'PRODUCT ARCHITECTURE';
 
 export interface ProjectItem {
-  id: 'chixus' | 'looma' | 'gloweave' | 'qorvex' | 'shopspurt';
+  id: 'chixus' | 'looma' | 'gloweave' | 'qorvex' | 'shopspurt' | 'atlas-data-analyst' | 'vision-label-studio' | 'neural-playground' | 'prompt-arena';
   name: string;
   tagline: string;
   version?: string;
@@ -412,6 +412,110 @@ export const PROJECTS: ProjectItem[] = [
       'Payment partnerships, escrow custody, bank payouts, biometric systems, and platform integrations are architectural designs, not live operational claims.',
     ],
     accentHex: '#35D6E8',
+  },
+  {
+    id: 'atlas-data-analyst',
+    name: 'Atlas Data Analyst',
+    tagline: 'Local-First Data Analysis & Classical Machine-Learning Workspace',
+    status: 'UNDER DEVELOPMENT',
+    filterGroup: 'development',
+    attribution: 'Built by Chinaza Joseph',
+    definition:
+      'Atlas Data Analyst is a browser-based data-science workspace for inspecting CSV datasets, profiling data quality, exploring statistical relationships and evaluating a compact classical machine-learning model.',
+    problemSolved:
+      'Analysing raw datasets often requires several disconnected tools, while data quality issues and model evaluation assumptions can remain difficult to inspect.',
+    capabilities: [
+      'Local browser-based CSV parsing and data-quality profiling',
+      'Missing-value, duplicate-row, constant-column and potential outlier checks',
+      'Pearson and Spearman correlation analysis',
+      'Single-feature linear regression with deterministic holdout evaluation',
+      'Exportable JSON analysis reports with methodology and model metrics',
+    ],
+    governanceNotes: [
+      'CSV data is processed locally in the browser and is not sent to an application server.',
+      'Uses transparent statistical calculations and a compact classical ML model, not an LLM or general AutoML system.',
+      'Correlation and outlier flags are analytical signals, not proof of causation or data errors.',
+    ],
+    accentHex: '#6D9EFF',
+  },
+  {
+    id: 'vision-label-studio',
+    name: 'Vision Label Studio',
+    tagline: 'Browser-Based Computer-Vision Annotation & Object Detection Workspace',
+    status: 'UNDER DEVELOPMENT',
+    filterGroup: 'development',
+    attribution: 'Built by Chinaza Joseph',
+    definition:
+      'Vision Label Studio is a browser-based workspace that combines pretrained object detection with editable image annotations, manual bounding boxes and dataset export formats.',
+    problemSolved:
+      'Preparing image datasets requires a workflow for generating initial labels, correcting them manually, reviewing annotation quality and exporting consistent formats.',
+    capabilities: [
+      'In-browser image loading and pretrained COCO-SSD Lite MobileNet detection',
+      'Editable model-generated bounding boxes and class labels',
+      'Manual box drawing, custom classes and undo',
+      'Confidence filtering and annotation provenance tracking',
+      'Annotation checks for bounds, overlap and very small boxes',
+      'Export to native JSON, COCO detection JSON and YOLO label formats',
+    ],
+    governanceNotes: [
+      'The pretrained detector runs in the browser; this project does not train or fine-tune the detection model.',
+      'The first detection run requires internet access to retrieve model weights.',
+      'General object detection may miss specialist defects; confidence scores require human review.',
+      'YOLO support is label-format export, not YOLO inference or training; segmentation masks are not generated.',
+    ],
+    accentHex: '#9B83FF',
+  },
+  {
+    id: 'neural-playground',
+    name: 'Neural Playground',
+    tagline: 'Interactive Neural-Network Learning & Experimentation Lab',
+    status: 'UNDER DEVELOPMENT',
+    filterGroup: 'development',
+    attribution: 'Built by Chinaza Joseph',
+    definition:
+      'Neural Playground is an interactive browser-based learning lab that trains a small neural network to classify a synthetic XOR dataset and exposes the training configuration and evaluation results.',
+    problemSolved:
+      'Neural-network concepts can be difficult to understand without a compact, interactive environment that makes training choices and evaluation metrics observable.',
+    capabilities: [
+      'Two-feature neural network with a four-unit tanh hidden layer and sigmoid output',
+      'Hand-implemented backpropagation with binary cross-entropy',
+      'Selectable Adam and stochastic-gradient-descent optimizers',
+      'Configurable learning rate and training epochs',
+      'Repeatable synthetic data and deterministic train/holdout split',
+      'Training and holdout metrics, confusion counts and JSON experiment export',
+    ],
+    governanceNotes: [
+      'Uses a synthetic XOR dataset for educational experiments.',
+      'Holdout evaluation is not a substitute for cross-validation or representative real-world testing.',
+      'Results demonstrate the configured experiment and do not establish real-world model generalization.',
+    ],
+    accentHex: '#43C6A5',
+  },
+  {
+    id: 'prompt-arena',
+    name: 'Prompt Arena',
+    tagline: 'Prompt Engineering, Comparison & AI Guardrail Design Workspace',
+    status: 'UNDER DEVELOPMENT',
+    filterGroup: 'development',
+    attribution: 'Built by Chinaza Joseph',
+    definition:
+      'Prompt Arena is a browser-based prompt engineering workspace for comparing prompt structures, refining rough instructions and drafting AI application guardrail specifications.',
+    problemSolved:
+      'Prompt development is often informal and difficult to compare consistently, while application guardrail requirements can be scattered or left undocumented.',
+    capabilities: [
+      'Side-by-side prompt comparison using structural scoring signals',
+      'Multi-topic prompt benchmarking with score stability summaries',
+      'Prompt refinement templates for coding, image, video, writing, audio and general workflows',
+      'Editable AI application guardrail specifications',
+      'Prompt response phrase-coverage checks against user-defined criteria',
+      'Installable Progressive Web App with an offline app-shell fallback',
+    ],
+    governanceNotes: [
+      'Prompt scores are structural heuristics, not measurements of model intelligence or output quality.',
+      'Prompt refinement and guardrail drafting use deterministic local templates and do not call an LLM.',
+      'Generated guardrail documents are design aids; critical controls must be implemented and tested in trusted application code.',
+    ],
+    accentHex: '#F0A35E',
   },
 ];
 
