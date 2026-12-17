@@ -129,6 +129,11 @@ export const HERO_PROFILE = {
       handle: '@chinazasuccess437-cloud',
     },
     {
+      label: 'CHIXUS Channel',
+      href: 'https://whatsapp.com/channel/0029Vb93GeTIyPtaaXnK7P3A',
+      handle: 'CHIXUS WhatsApp Channel',
+    },
+    {
       label: 'Quora',
       href: 'https://quora.com/profile/Chinaza-Joseph-12?ch=3&oid=3217569627&share=cfb174a4&srid=5MSZgu&target_type=user',
       handle: 'Chinaza Joseph',
