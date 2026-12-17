@@ -5,6 +5,7 @@ import loomaIconPng from '../assets/icons/looma-icon.png';
 import gloweaveIcon from '../assets/icons/gloweave-icon.png';
 import qorvexIcon from '../assets/icons/qorvex-icon.png';
 import shopspurtIcon from '../assets/icons/shopspurt-icon.jpg';
+import meiterIcon from '../assets/icons/meiter-icon.svg';
 import type { ProjectItem } from '../data/portfolioData';
 
 interface ProjectIconProps {
@@ -79,7 +80,7 @@ const PRIMARY_ASSETS: Record<ProjectItem['id'], { src: string; alt: string; fram
     frameClass: 'border-[#F0A35E]/35 bg-[#090D14] shadow-[0_8px_24px_-6px_rgba(240,163,94,0.3)]',
   },
   meiter: {
-    src: 'https://raw.githubusercontent.com/chinazasuccess437-cloud/Meiter-frontend/main/public/meiter-icon.svg',
+    src: meiterIcon,
     alt: 'Meiter application icon',
     frameClass: 'border-[#8B9CFF]/35 bg-[#090D14] shadow-[0_8px_24px_-6px_rgba(139,156,255,0.3)]',
   },
