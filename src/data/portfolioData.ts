@@ -92,9 +92,9 @@ export interface FaqItem {
 export const HERO_PROFILE = {
   name: 'Chinaza Joseph',
   fullName: 'Chinaza Success Joseph',
-  title: 'Founder & Lead Systems Architect',
+  title: 'Founder & CEO',
   positioningRoles: [
-    'Founder & Lead Systems Architect',
+    'Founder & CEO',
     'AI Systems Architecture',
     'Advanced AI Prompt Architecture',
     'Multi-Model Orchestration',
@@ -122,6 +122,11 @@ export const HERO_PROFILE = {
       label: 'Medium',
       href: 'https://medium.com/@chinazasuccess437',
       handle: '@chinazasuccess437',
+    },
+    {
+      label: 'Lounge AI',
+      href: 'https://ai.lounge.ai/@chinazasuccess437-cloud',
+      handle: '@chinazasuccess437-cloud',
     },
     {
       label: 'Quora',
@@ -501,7 +506,7 @@ export const EXECUTIVE_LEADERSHIP: ExecutiveProfile[] = [
   {
     name: 'Chinaza Success Joseph',
     initials: 'CSJ',
-    role: 'Founder & Lead Systems Architect',
+    role: 'Founder & CEO',
     summary:
       'Architects intelligent systems, multi-model orchestration pipelines, and resilient applications across CHIXUS Systems.',
     hasPortrait: true,
