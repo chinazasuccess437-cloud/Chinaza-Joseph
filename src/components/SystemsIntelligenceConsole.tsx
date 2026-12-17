@@ -170,7 +170,15 @@ export function SystemsIntelligenceConsole() {
 
   useEffect(() => {
     conversationRef.current = conversation;
-    threadBottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    // Keep scrolling inside the conversation panel; scrollIntoView can move the
+    // entire page down to the Live Discussion section on initial render.
+    const threadContainer = threadBottomRef.current?.parentElement;
+    if (threadContainer) {
+      threadContainer.scrollTo({
+        top: threadContainer.scrollHeight,
+        behavior: 'smooth',
+      });
+    }
   }, [conversation]);
 
   useEffect(() => {
