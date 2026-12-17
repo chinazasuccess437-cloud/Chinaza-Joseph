@@ -164,7 +164,7 @@ export function TeamCollaborationsSection() {
                     initialsColorClass="text-[#35D6E8]"
                   />
 
-                  <div className="space-y-1">
+                  <div className="min-w-0 flex-1 space-y-1">
                     <h3 className="font-display text-lg font-bold text-[#F1F5F9] leading-snug">
                       {exec.name}
                     </h3>
@@ -172,6 +172,18 @@ export function TeamCollaborationsSection() {
                       {exec.role}
                     </p>
                   </div>
+                  {exec.linkedinUrl && (
+                    <a
+                      href={exec.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${exec.name} on LinkedIn`}
+                      title={`${exec.name} on LinkedIn`}
+                      className="w-10 h-10 rounded-xl border border-[#B8C5D6]/20 bg-[#090D14]/80 text-[#D4DFEC] hover:border-[#35D6E8]/55 hover:text-[#35D6E8] flex items-center justify-center transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
+                    >
+                      <LinkedInIcon className="w-[18px] h-[18px]" />
+                    </a>
+                  )}
                 </div>
 
                 <p className="text-sm text-[#D4DFEC] leading-relaxed pt-4 border-t border-[#B8C5D6]/14">
