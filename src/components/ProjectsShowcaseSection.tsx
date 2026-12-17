@@ -87,7 +87,7 @@ export function ProjectsShowcaseSection() {
               03. Featured Applications &amp; Ventures
             </p>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-[#F1F5F9] leading-tight">
-              Five systems spanning diagnostics, motion tooling, discovery &amp; commerce architecture.
+              A portfolio of shipped applications, active ventures &amp; system architectures.
             </h2>
           </div>
 
@@ -98,7 +98,7 @@ export function ProjectsShowcaseSection() {
             className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#101722] border border-[#B8C5D6]/14 self-start lg:self-auto"
           >
             {([
-              { key: 'all', label: 'All Five' },
+              { key: 'all', label: 'All Projects' },
               { key: 'live', label: 'Live' },
               { key: 'development', label: 'Development' },
               { key: 'architecture', label: 'Architecture' },
