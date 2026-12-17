@@ -5,7 +5,7 @@ export type ProjectStatus =
   | 'PRODUCT ARCHITECTURE';
 
 export interface ProjectItem {
-  id: 'chixus' | 'looma' | 'gloweave' | 'qorvex' | 'shopspurt' | 'atlas-data-analyst' | 'vision-label-studio' | 'neural-playground' | 'prompt-arena';
+  id: 'chixus' | 'looma' | 'gloweave' | 'qorvex' | 'shopspurt' | 'atlas-data-analyst' | 'vision-label-studio' | 'neural-playground' | 'prompt-arena' | 'meiter';
   name: string;
   tagline: string;
   version?: string;
@@ -417,9 +417,10 @@ export const PROJECTS: ProjectItem[] = [
     id: 'atlas-data-analyst',
     name: 'Atlas Data Analyst',
     tagline: 'Local-First Data Analysis & Classical Machine-Learning Workspace',
-    status: 'UNDER DEVELOPMENT',
-    filterGroup: 'development',
+    status: 'LIVE',
+    filterGroup: 'live',
     attribution: 'Built by Chinaza Joseph',
+    publicUrl: 'https://atlas-data-analyst.vercel.app',
     definition:
       'Atlas Data Analyst is a browser-based data-science workspace for inspecting CSV datasets, profiling data quality, exploring statistical relationships and evaluating a compact classical machine-learning model.',
     problemSolved:
@@ -442,9 +443,10 @@ export const PROJECTS: ProjectItem[] = [
     id: 'vision-label-studio',
     name: 'Vision Label Studio',
     tagline: 'Browser-Based Computer-Vision Annotation & Object Detection Workspace',
-    status: 'UNDER DEVELOPMENT',
-    filterGroup: 'development',
+    status: 'LIVE',
+    filterGroup: 'live',
     attribution: 'Built by Chinaza Joseph',
+    publicUrl: 'https://vision-label-studio.vercel.app',
     definition:
       'Vision Label Studio is a browser-based workspace that combines pretrained object detection with editable image annotations, manual bounding boxes and dataset export formats.',
     problemSolved:
@@ -469,9 +471,10 @@ export const PROJECTS: ProjectItem[] = [
     id: 'neural-playground',
     name: 'Neural Playground',
     tagline: 'Interactive Neural-Network Learning & Experimentation Lab',
-    status: 'UNDER DEVELOPMENT',
-    filterGroup: 'development',
+    status: 'LIVE',
+    filterGroup: 'live',
     attribution: 'Built by Chinaza Joseph',
+    publicUrl: 'https://neural-playground-one.vercel.app',
     definition:
       'Neural Playground is an interactive browser-based learning lab that trains a small neural network to classify a synthetic XOR dataset and exposes the training configuration and evaluation results.',
     problemSolved:
@@ -495,9 +498,10 @@ export const PROJECTS: ProjectItem[] = [
     id: 'prompt-arena',
     name: 'Prompt Arena',
     tagline: 'Prompt Engineering, Comparison & AI Guardrail Design Workspace',
-    status: 'UNDER DEVELOPMENT',
-    filterGroup: 'development',
+    status: 'LIVE',
+    filterGroup: 'live',
     attribution: 'Built by Chinaza Joseph',
+    publicUrl: 'https://prompt-arena-seven.vercel.app',
     definition:
       'Prompt Arena is a browser-based prompt engineering workspace for comparing prompt structures, refining rough instructions and drafting AI application guardrail specifications.',
     problemSolved:
@@ -516,6 +520,32 @@ export const PROJECTS: ProjectItem[] = [
       'Generated guardrail documents are design aids; critical controls must be implemented and tested in trusted application code.',
     ],
     accentHex: '#F0A35E',
+  },
+  {
+    id: 'meiter',
+    name: 'Meiter',
+    tagline: 'AI-Powered X Presence, Engagement & Content Operations',
+    status: 'LIVE',
+    filterGroup: 'live',
+    attribution: 'Built by Chinaza Joseph',
+    publicUrl: 'https://meiter.vercel.app',
+    definition:
+      'Meiter is an AI-assisted workspace for managing an X presence, developing posts and replies, organizing publishing schedules, reviewing engagement, and using personal knowledge to ground Qorvex-generated content.',
+    problemSolved:
+      'Managing a consistent presence on X can involve disconnected workflows for content drafting, replies, scheduling, performance review, and keeping AI-generated content aligned with the account owner’s own knowledge.',
+    capabilities: [
+      'X account connection and profile-aware workspace',
+      'AI-assisted post and reply drafting',
+      'Human approval workflow before publishing',
+      'Post and thread management with scheduling',
+      'Engagement and analytics workspace',
+      'Personal Knowledge Engine for user-provided context',
+    ],
+    governanceNotes: [
+      'Publishing is controlled through explicit human approval rather than unreviewed automatic posting.',
+      'AI content is intended to be grounded in knowledge supplied by the individual account owner.',
+    ],
+    accentHex: '#8B9CFF',
   },
 ];
 
