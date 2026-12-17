@@ -112,7 +112,7 @@ export function HeroSection() {
                 href="#projects"
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#35D6E8] hover:bg-[#5ce1f0] text-[#090D14] font-semibold text-sm transition-all duration-200 shadow-[0_10px_30px_-8px_rgba(53,214,232,0.55)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F1F5F9]"
               >
-                <span>View Five Systems</span>
+                <span>View Projects</span>
                 <ArrowDownRight className="w-4 h-4" />
               </a>
 
