@@ -1,4 +1,4 @@
-import { ArrowDown, MessageSquarePlus, Quote, ShieldCheck, Trash2 } from 'lucide-react';
+import { ArrowDown, MessageSquarePlus, Quote, ShieldCheck } from 'lucide-react';
 import { usePerspectives } from '../context/PerspectivesContext';
 import { BrandLoaderIcon } from './BrandLoaderIcon';
 
@@ -17,11 +17,9 @@ function formatPerspectiveDate(timestamp: { toDate?: () => Date } | null): strin
 
 export function TestimonialsSection() {
   const {
-    user,
     perspectives,
     perspectivesLoading,
     perspectivesError,
-    deletePerspective,
   } = usePerspectives();
 
   return (
@@ -94,8 +92,6 @@ export function TestimonialsSection() {
         {!perspectivesLoading && perspectives.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {perspectives.map((item) => {
-              const canDelete = Boolean(user) && user?.uid === item.authorUid;
-
               return (
                 <article
                   key={item.id}
@@ -112,17 +108,6 @@ export function TestimonialsSection() {
                         <span className="text-[11px] text-[#B8C5D6]/75">
                           {formatPerspectiveDate(item.createdAt)}
                         </span>
-                        {canDelete && (
-                          <button
-                            type="button"
-                            onClick={() => void deletePerspective(item.id)}
-                            aria-label={`Delete perspective from ${item.authorName}`}
-                            title="Delete perspective"
-                            className="p-1.5 rounded-lg border border-[#B8C5D6]/20 text-[#B8C5D6] hover:text-[#35D6E8] hover:border-[#35D6E8]/50 transition-colors cursor-pointer"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        )}
                       </div>
                     </div>
 
