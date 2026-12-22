@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import {
   BrainCircuit,
   Code2,
+  CheckCircle2,
   GitFork,
   Globe,
   Layers,
@@ -104,6 +105,7 @@ export function CapabilitiesSection() {
                   key={node.id}
                   type="button"
                   onClick={() => setActiveNodeIdx(idx)}
+                  aria-pressed={isSelected}
                   className={`relative text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer ${
                     isSelected
                       ? 'bg-[#101722] border-[#35D6E8] shadow-[0_10px_28px_-12px_rgba(53,214,232,0.5)]'
@@ -134,9 +136,61 @@ export function CapabilitiesSection() {
           </div>
         </div>
 
-        {/* Six Capabilities Grid */}
+        {/* Human-in-the-Loop governance spotlight */}
+        <section aria-labelledby="hitl-heading" className="space-y-7">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <div className="lg:col-span-7 space-y-3">
+              <p className="text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase text-[#35D6E8]">
+                Human oversight / Governance layer
+              </p>
+              <h3 id="hitl-heading" className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#F1F5F9] leading-tight">
+                Human-in-the-Loop (HITL) Architecture
+              </h3>
+            </div>
+            <p className="lg:col-span-5 text-sm sm:text-base text-[#D4DFEC] leading-relaxed">
+              Accountability &amp; Controlled Execution. Independent human judgment remains in the decision path; AI outputs support the work but do not replace review or ownership.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {[
+              {
+                number: '01',
+                title: 'Independent Human Verification Gates',
+                detail: 'Outputs are checked against evidence, requirements and acceptance criteria before they are trusted or advanced.',
+                Icon: ShieldCheck,
+              },
+              {
+                number: '02',
+                title: 'Controlled AI Execution Loops',
+                detail: 'Model tasks operate within defined scopes, structured contracts and validation checkpoints—not unrestricted authority.',
+                Icon: GitFork,
+              },
+              {
+                number: '03',
+                title: 'Architectural Review & Sign-Off',
+                detail: 'A human decision-maker reviews system behavior, key trade-offs and release readiness, retaining explicit accountability.',
+                Icon: CheckCircle2,
+              },
+            ].map((item) => (
+              <article key={item.number} className="group relative overflow-hidden rounded-2xl border border-[#35D6E8]/20 bg-gradient-to-br from-[#121D2A] to-[#090D14] p-6 sm:p-7 transition-colors hover:border-[#35D6E8]/50">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="font-mono text-xs tracking-wider text-[#35D6E8]">{item.number} / GOVERNANCE</span>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#35D6E8]/25 bg-[#35D6E8]/[0.07] text-[#35D6E8]">
+                    <item.Icon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                </div>
+                <h4 className="mt-6 font-display text-lg font-bold leading-snug text-[#F1F5F9]">{item.title}</h4>
+                <p className="mt-3 text-sm leading-relaxed text-[#C9D6E6]">{item.detail}</p>
+                <div className="mt-6 h-px w-full bg-gradient-to-r from-[#35D6E8]/50 via-[#B8C5D6]/10 to-transparent" />
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Supporting capability areas */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {CAPABILITY_CATEGORIES.map((category, idx) => {
+          {CAPABILITY_CATEGORIES.filter((category) => category.id !== 'hitl').map((category, idx) => {
             const Icon = CAPABILITY_ICONS[category.id] ?? Layers;
             return (
               <motion.article
