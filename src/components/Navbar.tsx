@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, CalendarDays } from 'lucide-react';
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
@@ -32,6 +32,9 @@ export function Navbar({ currentPath = '/' }: { currentPath?: string }) {
           {NAV_LINKS.map(item => <a key={item.href} href={item.href} aria-current={currentPath === item.href ? 'page' : undefined} className={linkClass(item.href)}>{item.label}<span aria-hidden="true" className={`absolute left-0 bottom-0 h-[2px] bg-[#35D6E8] transition-all duration-200 ${currentPath === item.href ? 'w-full' : 'w-0 group-hover:w-full'}`} /></a>)}
         </nav>
         <div className="flex items-center gap-3 shrink-0">
+          <a href="https://cal.com/chinaza-joseph" target="_blank" rel="noopener noreferrer" aria-label="Book a call with Chinaza" title="Book a call" className="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[#35D6E8]/35 bg-[#35D6E8]/10 text-[#35D6E8] hover:bg-[#35D6E8]/20 hover:border-[#35D6E8]/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]">
+            <CalendarDays className="w-4.5 h-4.5" aria-hidden="true" />
+          </a>
           <a href="/contact" className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-[#071018] bg-[#35D6E8] hover:bg-[#69e5f1] rounded-xl transition-all shadow-[0_0_26px_-8px_rgba(53,214,232,0.7)]">Let's Connect <ArrowUpRight className="w-4 h-4" /></a>
           <button type="button" onClick={() => setMobileOpen(v => !v)} aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobileOpen} className="lg:hidden p-2.5 rounded-xl border border-[#B8C5D6]/20 bg-[#101722] text-[#F1F5F9] hover:border-[#35D6E8]/50 transition-colors">{mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}</button>
         </div>
