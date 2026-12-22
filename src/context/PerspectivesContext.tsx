@@ -14,7 +14,6 @@ import {
 import {
   addDoc,
   collection,
-  deleteDoc,
   doc,
   onSnapshot,
   orderBy,
@@ -59,7 +58,6 @@ interface PerspectivesContextValue {
   signInWithGoogle: () => Promise<void>;
   logOut: () => Promise<void>;
   submitPerspective: (input: SubmitPerspectiveInput) => Promise<void>;
-  deletePerspective: (id: string) => Promise<void>;
 }
 
 const PerspectivesContext = createContext<PerspectivesContextValue | null>(null);
@@ -184,13 +182,6 @@ export function PerspectivesProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const deletePerspective = async (id: string) => {
-    try {
-      await deleteDoc(doc(db, 'perspectives', id));
-    } catch (err) {
-      handleFirestoreError(err, OperationType.DELETE, `perspectives/${id}`);
-    }
-  };
 
   return (
     <PerspectivesContext.Provider
@@ -205,7 +196,6 @@ export function PerspectivesProvider({ children }: { children: ReactNode }) {
         signInWithGoogle,
         logOut,
         submitPerspective,
-        deletePerspective,
       }}
     >
       {children}
