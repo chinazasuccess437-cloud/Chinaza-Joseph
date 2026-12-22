@@ -42,7 +42,7 @@ export function TestimonialsSection() {
           </div>
 
           <a
-            href="#share-perspective"
+            href="/contact#share-perspective"
             className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#35D6E8]/15 border border-[#35D6E8]/45 text-xs sm:text-sm font-semibold text-[#35D6E8] hover:bg-[#35D6E8] hover:text-[#090D14] transition-all shrink-0 self-start lg:self-auto"
           >
             <MessageSquarePlus className="w-4 h-4" />
@@ -80,7 +80,7 @@ export function TestimonialsSection() {
             </div>
 
             <a
-              href="#share-perspective"
+              href="/contact#share-perspective"
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#35D6E8] hover:bg-[#5ce1f0] text-[#090D14] text-sm font-semibold transition-all shrink-0 shadow-[0_10px_28px_-8px_rgba(53,214,232,0.55)]"
             >
               <span>Sign In &amp; Add Perspective</span>
