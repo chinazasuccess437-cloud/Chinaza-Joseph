@@ -632,12 +632,6 @@ export const CAPABILITY_CATEGORIES: CapabilityCategory[] = [
 
 export const EXECUTIVE_LEADERSHIP: ExecutiveProfile[] = [
   {
-    name: 'Ikenna Joseph',
-    initials: 'IJ',
-    role: 'Industry Partner',
-    summary: 'Contributes industry perspective and supports strategic collaboration with CHIXUS Systems.',
-  },
-  {
     name: 'Chioma Joseph',
     initials: 'CJ',
     role: 'COO',
@@ -717,10 +711,17 @@ export const PROFESSIONAL_NETWORK: NetworkProfile[] = [
   {
     name: 'Alexander Kapitulsky',
     initials: 'AK',
-    classification: 'Professional Connection & Product Testing Contact',
+    classification: 'Technical Advisor · Industrial Engineering & AI Systems',
     linkedinUrl: 'https://www.linkedin.com/in/kapitulsky',
     description:
-      'Discussions around AI systems architecture, human oversight and workflow design, alongside BeepToolkit product testing and feedback.',
+      'Provides advisory perspective on industrial engineering, inspection workflows, AI systems architecture and human oversight. His involvement is advisory rather than an active operational role.',
+  },
+  {
+    name: 'Ikenna Joseph',
+    initials: 'IJ',
+    classification: 'Senior Technical Manager · 25+ Years of Technical Experience',
+    description:
+      'Brings more than 25 years of technical experience and senior technical-management perspective. Listed in the professional network, not the executive leadership team.',
   },
   {
     name: 'Richard',
