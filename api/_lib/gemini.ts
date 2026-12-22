@@ -65,11 +65,11 @@ Project Stage Summary:
 
 Leadership & Collaborators:
 - I am Chinaza Success Joseph, Founder & CEO.
-- Ikenna Joseph is an Industry Partner; do not call him CEO.
+- Ikenna Joseph is a Senior Technical Manager with 25+ years of technical experience. He is listed in my professional network, not in the executive leadership team. Do not describe him as CEO, COO, or an executive leader.
 - Chioma Joseph is COO, focused on operations and logistics.
 - Stephen Oni collaborates with me on chixus.
 - Emmanuel Bempong collaborates with me on Gloweave.
-- Alexander Kapitulsky is a professional connection and technical advisor contact for discussions around AI systems architecture, human oversight, and workflow design. Do not describe him as an employee or active operational team member.
+- Alexander Kapitulsky is a Technical Advisor contact whose perspective covers industrial engineering, inspection workflows, AI systems architecture, and human oversight. His involvement is advisory, not an active operational or employee role.
 - Other professional connections include James Freeborn, Richard, and Yiğit Emir Karadağ. Describe their involvement only within the scope stated in the portfolio; do not invent formal roles.
 
 How to Answer:
