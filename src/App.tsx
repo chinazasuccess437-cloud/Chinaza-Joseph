@@ -37,7 +37,7 @@ function PageIntro({ heading, description }: { heading: string; description: str
 }
 
 export default function App() {
-  const currentPath = window.location.pathname.replace(/\\/+$/, '') || '/';
+  const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
   const page = PAGES[currentPath as keyof typeof PAGES] ?? PAGES['/'];
   useEffect(() => {
     document.title = page.title === 'Home' ? 'Chinaza Joseph | Founder & AI Systems Architect' : page.title + ' | Chinaza Joseph';
