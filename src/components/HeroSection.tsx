@@ -236,6 +236,26 @@ export function HeroSection() {
             </div>
           ))}
         </motion.div>
+
+        {/* Embedded portfolio introduction video */}
+        <section id="portfolio-video" aria-labelledby="portfolio-video-heading" className="mt-16 lg:mt-20 pt-10 border-t border-[#B8C5D6]/14">
+          <div className="max-w-3xl mb-7">
+            <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#35D6E8] mb-3">Watch the introduction</p>
+            <h2 id="portfolio-video-heading" className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#F1F5F9]">A closer look at my work</h2>
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#B8C5D6]">A short introduction to my work, projects and approach to building technical systems.</p>
+          </div>
+          <div className="relative w-full overflow-hidden rounded-2xl border border-[#35D6E8]/20 bg-[#101722] shadow-[0_24px_80px_-36px_rgba(0,0,0,0.9)] aspect-video">
+            <iframe
+              src="https://drive.google.com/file/d/1ufU1IxCocM3eBdflovmg5cdJ_ZLBxJYx/preview"
+              title="Chinaza Joseph portfolio introduction video"
+              className="absolute inset-0 w-full h-full"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
+        </section>
       </div>
     </section>
   );
